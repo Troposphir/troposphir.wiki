@@ -50,3 +50,57 @@ if (NetworkEx.Type == NetType.Photon)
 This can be modified to point the game to a custom Photon server and make multiplayer work. At the moment, it's patched to a specific AWS server we used to run, but it has since been taken down. 
 
 To run the server, you will need Photon Server version 2.6. Newer versions are not compatible, but other 2.x ones may work.
+
+### Design Mode Item Category
+The `ItemCategory` enum contains the possible values for categories. A new classification may be added by adding it to this enum. 
+
+```
+// ItemCategory
+public enum ItemCategory
+{
+	none = -1,
+	block,
+	floor,
+	connector,
+	movingPlatform,
+	fallingPlatform,
+	basicProp,
+	interactive,
+	hazard,
+	treasure,
+	powerUp,
+	flag,
+	music,
+	skybox,
+	ugc,
+	racingProps,
+	experimental
+}
+```
+
+You'll see that `experimental` has been added. To actually show it in the design mode dropdown, you need to modify the `Design` class, which contains an array `propFilters` with the names of the categories:
+
+```
+private string[] propFilters = new string[17]
+{
+	"Blocks",
+	"Floors",
+	"Connectors",
+	"Moving Platforms",
+	"Falling Platforms",
+	"Basic Props",
+	"Interactives",
+	"Hazards",
+	"Treasures",
+	"PowerUps",
+	"Flags",
+	"Music",
+	"Skyboxes",
+	"UGC",
+	"Racing Props",
+	"Experimental",
+	"All"
+};
+```
+
+Again, you'll see `Experimental` has been added. Everything that's not fully working should be added to this category. To actually use the category on design props, AssetBundle modification is required. (I don't remember how this works right now, will create a section for this when I have time to re-learn the process)
