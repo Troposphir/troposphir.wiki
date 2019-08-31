@@ -2,6 +2,27 @@ Using tools [.NET Reflector](https://www.red-gate.com/products/dotnet-developmen
 
 ## Known / Modified Variables
 
+### Game Version
+The `Game` class has a static `Version` property where the version number is set. It grabs this from `BuildFlags`, but can be overrode in the method.
+
+```
+// Game
+public static string Version
+{
+	get
+	{
+		string text = BuildFlags.Instance.version;
+		if (DevMode)
+		{
+			text = text + "." + BuildFlags.Instance.devVersion.ToString();
+		}
+		return text;
+	}
+}
+```
+
+Currently we are returning **"1.0.1"**, setting the game version to v1.0.1. Whenever a change is made to the DLL, this version number should be updated.
+
 ### Max Level Capacity
 The `Map` class has a static property `maxCapacityPoints` that sets the maximum capacity that can exist in a level. This is broken up into three parts: CPU cap, Bandwidth cap and Physics cap. 
 
