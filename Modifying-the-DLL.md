@@ -1,5 +1,7 @@
 Using tools [.NET Reflector](https://www.red-gate.com/products/dotnet-development/reflector/) (paid) or [ILSpy](https://github.com/icsharpcode/ILSpy) (free), you can decompile the `Assembly-CSharp.dll` and view the classes and (most of) the code that make up the game. Furthermore, using [Reflexil](http://reflexil.net/) you can patch the DLL with changes, generating a new, modified DLL.
 
+The original, unmodded DLLs for both Mac and Windows [can be downloaded here](https://onemoreblock.com/downloads/OriginalDLLs.zip). Note that there are separate DLLs for each platform and they will need to be patched individually.
+
 ## Known / Modified Variables
 
 ### Game Version
