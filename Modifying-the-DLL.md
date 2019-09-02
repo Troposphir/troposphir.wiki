@@ -1,14 +1,14 @@
-Using tools [.NET Reflector](https://www.red-gate.com/products/dotnet-development/reflector/) (paid) or [ILSpy](https://github.com/icsharpcode/ILSpy) (free), you can decompile the `Assembly-CSharp.dll` and view the classes and (most of) the code that make up the game. Furthermore, using [Reflexil](http://reflexil.net/) you can patch the DLL with changes, generating a new, modified DLL.
+Using tools like [.NET Reflector](https://www.red-gate.com/products/dotnet-development/reflector/) (paid) or [ILSpy](https://github.com/icsharpcode/ILSpy) (free), you can decompile the `Assembly-CSharp.dll` and view the classes and (most of) the code that make up the game. Furthermore, using [Reflexil](http://reflexil.net/) you can patch the DLL with changes, generating a new, modified DLL.
 
 The original, unmodded DLLs for both Mac and Windows [can be downloaded here](https://onemoreblock.com/downloads/OriginalDLLs.zip). Note that there are separate DLLs for each platform and they will need to be patched individually.
 
 ## Known / Modified Variables
 
 ### Game Version
-The `Game` class has a static `Version` property where the version number is set. It grabs this from `BuildFlags`, but can be overrode in the method.
+The `Game` class has a static `Version` property where the version number is set. There is also a `VersionSync` property that is used to detect if two clients are compatible for multiplayer. They grab version information from `BuildFlags` and `VersionSync` adds the AssetList version as well, but you can override the version returned in the method.
 
 ```
-// Game
+// Game.cs (original)
 public static string Version
 {
 	get
@@ -19,6 +19,21 @@ public static string Version
 			text = text + "." + BuildFlags.Instance.devVersion.ToString();
 		}
 		return text;
+	}
+}
+
+public static string VersionSync
+{
+	get
+	{
+		string version = BuildFlags.Instance.version;
+		version = version + "." + BuildFlags.Instance.devVersion.ToString();
+		version = version + "." + RemoteResourceManager.Instance.AssetListVersion;
+		if (RestrictJoiningToSession)
+		{
+			version += ".dev";
+		}
+		return version;
 	}
 }
 ```
